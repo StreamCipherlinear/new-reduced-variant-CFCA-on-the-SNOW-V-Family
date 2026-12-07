@@ -1,0 +1,10 @@
+﻿Precomputing automaton8 lookup table...
+Lookup table ready.
+
+Optimal combination (maximum c):
+c = +0.333008  (sign=+1, log2(|c|)=-1.586)
+beta = 0x08
+gamma = 0x41
+xi = 0x69
+h = 0x41
+n = 0x61

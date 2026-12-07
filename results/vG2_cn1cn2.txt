@@ -1,0 +1,9 @@
+﻿===== Searching best m for N1 (beta=0x8, gamma=0x41) =====
+Optimal m = 0x08, |cor(N1)| = 0.250000, cor(N1) = -0.250000
+
+Search for best (alpha, l) maximizing |cor(N2)|
+Fixed masks: h=0x41, xi=0x69
+
+Optimal combination found:
+  alpha = 0x4, l = 0x6
+  |cor(N2)| = 0.187500, cor(N2) = -0.187500

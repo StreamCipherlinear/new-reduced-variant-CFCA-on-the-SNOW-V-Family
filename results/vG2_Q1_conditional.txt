@@ -1,0 +1,24 @@
+﻿Building adaptive table by merging over all xi in the list...
+
+Computing KL divergence for each xi using the merged table...
+xi = 0x17  D_KL = 0.00000000
+xi = 0x28  D_KL = 0.00000000
+xi = 0x3F  D_KL = 0.00000000
+xi = 0x41  D_KL = 0.00000000
+xi = 0x56  D_KL = 0.00000000
+xi = 0x69  D_KL = 0.00000000
+xi = 0x7E  D_KL = 0.00000000
+xi = 0x83  D_KL = 0.00000000
+xi = 0x94  D_KL = 0.00000000
+xi = 0xAB  D_KL = 0.00000000
+xi = 0xBC  D_KL = 0.00000000
+xi = 0xC2  D_KL = 0.00000000
+xi = 0xD5  D_KL = 0.00000000
+xi = 0xEA  D_KL = 0.00000000
+xi = 0xFD  D_KL = 0.00000000
+
+========== SUMMARY ==========
+Number of xi values: 15
+Average KL divergence: 0.00000000
+Minimum KL: 0.00000000  (xi=0x17)
+Maximum KL: 0.00000000  (xi=0x17)

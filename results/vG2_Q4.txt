@@ -1,0 +1,21 @@
+﻿===== CFCA initial-state recovery (with repetitions) =====
+Mode: direct
+B = 16, K = 16
+Target success prob = 0.999992
+Theoretical M = 104098
+Symbol limit = 104098
+Equation limit = 104098
+Repetitions = 2
+aver_rho_sq = 0.000782285
+========================================================
+Rep 0: seed=0000000000000001, eq=104098, rank=1/65536, SUCCESS
+Rep 1: seed=0000000000000002, eq=104098, rank=1/65536, SUCCESS
+
+===== Summary =====
+Total runs: 2
+Successes: 2
+Success rate: 100.0%
+Average equations used (successful): 104098
+Average rank (successful): 1.0
+
+SUCCESS: Success rate 100.0% meets target 100.0%

@@ -1,0 +1,32 @@
+﻿===== Theoretical vs Empirical Correlation (with Theoretical Sigma) =====
+ps = 0.999992, repetitions = 200
+aver_rho_sq = 0.000214768
+Theoretical RMS |cor| (direct) = 0.014654969
+Direct    : B = 16, M = 379172.78 (2^18.5325)
+Collision : L = 24, K = 16, M = 1267003582.40 (2^30.2388), records = 12886765 (2^23.6194)
+
+===== Summary over 200 repetitions =====
+
+Direct mode:
+  Theoretical |cor|       : 0.014654969
+  Theoretical M           : 379172.78
+  Theoretical sigma       : 0.001623982
+  2-sigma interval        : [0.011407004, 0.017902933]
+  3-sigma interval        : [0.009783022, 0.019526916]
+  Empirical mean          : 0.014341396
+  Empirical range         : [0.010451694, 0.019323633]
+  PASS rate (2-sigma)     : 188 / 200 (94.0%)
+  PASS rate (3-sigma)     : 200 / 200 (100.0%)
+
+Pair mode:
+  Theoretical |cor|       : 0.000214768
+  Equations needed (M)    : 1267003582.40
+  Keystream records       : 12886765
+  Empirical mean          : 0.000203764
+  Empirical range         : [0.000142882, 0.000262444]
+  PASS rate (2-sigma)     : 190 / 200 (95.0%)
+  PASS rate (3-sigma)     : 200 / 200 (100.0%)
+
+Verdict (3-sigma): PASS (both modes within tolerance)
+
+[exit=0  wall=2459.7s]
