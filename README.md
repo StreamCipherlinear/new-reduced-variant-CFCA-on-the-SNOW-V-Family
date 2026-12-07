@@ -1,91 +1,87 @@
-# Additional experiment for the author response
+# A modified reduced variant with a larger conditional gain
 
-Paper: *Conditional Fast Correlation Attacks with Applications to the SNOW-V Family*
-(Eurocrypt 2027, submission #367)
+This repository accompanies *Conditional Fast Correlation Attacks with Applications to the SNOW-V
+Family*, Eurocrypt 2027, submission 367.
 
-This directory holds the code and the measured output of one additional experiment, prepared for the
-point raised by Reviewer C:
+## What this repository contains
 
-> On the small variant, the gain from conditioning is very small (2^-6.211 classical vs. 2^-6.0924
-> conditional). ... a toy variant with a larger conditional gain ... would make the experimental
-> section more convincing.
+The response to Reviewer C needs two things from a reduced variant of SNOW 5G. The first is a larger
+gap between the classical and the conditional correlation than the reduced variant of Section 5.1
+offers. The second is the four validations of Section 5.2, repeated on that variant. This repository
+holds the code that produces both, together with the output of every program that was run.
 
-Two things are documented here, and they are the two claims made in the response:
-
-1. **the conditional gain on a variant built to have a larger one** — classical `2^-6.318`,
-   conditional `2^-5.160`, i.e. **1.16 bit** instead of 0.12;
-2. **the four validations of Section 5.2 repeated on that variant** — sub-noise independence,
-   Proposition 1, the correlation check in both modes, and recovery of the initial state. All of them
-   hold there.
-
-`RESULTS.md` gives the construction, both correlations, and the validation numbers; `results\` holds the
-verbatim output of every program.
-
-## Layout
-
-```
-README.md       this file
-RESULTS.md      the construction, both correlations, the four validations
-code\           nine sources, build.bat, and the binaries it produces in code\bin\
-results\        the output of every program, as stored when the numbers above were produced
-```
+The variant changes one ingredient of the reduced variant in Section 5.1. All sixteen entries of the
+4-bit S-box are replaced, and the mask constants of the search are re-searched. `RESULTS.md` gives the
+exact values, the two correlations, and the reasoning behind the choice.
 
 ## Headline numbers
 
 | quantity | published variant | this variant |
 |---|---|---|
-| classical correlation | 2^-6.211 | **2^-6.318** |
-| conditional correlation | 2^-6.0924 | **2^-5.160** |
-| gain | 0.12 bit | **1.16 bit** |
-| largest KL divergence, classical case | 1.39e-3 | 7.07e-4 |
-| largest KL divergence, conditional case | 1.29e-4 | 0 |
-| Proposition 1 | holds | holds |
-| correlation check, two modes, 200 runs | — | 195/200 and 192/200 within 2 sigma |
-| state recovery at `M = 104098` | 100/100 at `M = 379173` | **100/100** |
+| classical correlation | 2^-6.211 | 2^-6.318 |
+| conditional correlation | 2^-6.0924 | 2^-5.160 |
+| gain | 0.12 bit | 1.16 bit |
+
+All four validations of Section 5.2 were repeated on this variant.
+
+| validation | result |
+|---|---|
+| independence of the two sub-noises | largest divergence 7.07e-4 in the classical case and exactly 0 in the conditional case |
+| Proposition 1, the Walsh-Hadamard relation | holds for every xi and every linear mask |
+| correlation of the parity-check equations, 200 runs | 195/200 and 192/200 fall within two sigma |
+| recovery of the initial state at M = 104098 | 100 of 100 runs rank the correct state first |
+
+## Layout
+
+```
+README.md     this file
+RESULTS.md    the construction, both correlations, and the validation numbers
+code/         the nine programs and the build script
+results/      the output of every program, as stored when the numbers above were produced
+```
 
 ## How to run
 
 ```
-code\build.bat                      :: MSVC, builds the nine programs into code\bin\
-code\bin\vG2_cor_traverse_xi.exe    :: prints c(N), the classical correlation
-code\bin\vG2_Q3.exe --symbols 20000 --repetitions 200 --seed 1
-code\bin\vG2_Q4.exe --mode direct --repetitions 100 --seed 1
+cd code
+build.bat
+bin/vG2_cor_traverse_xi.exe
+bin/vG2_Q3_Verify_conditional_correlation_two_mode.exe --symbols 20000 --repetitions 200 --seed 1
+bin/vG2_Q4_Recover_initial_state.exe --mode direct --repetitions 100 --seed 1
 ```
 
-`code\bin\vG2_Q3.exe` and `code\bin\vG2_Q4.exe` print `aver_rho_sq`, whose square root is the conditional
-correlation of the adaptive table. `RESULTS.md` lists the remaining programs and the exact commands
-whose output is stored under `results\`.
+The first program prints the classical correlation. The other two print `aver_rho_sq`, whose square
+root is the conditional correlation of the adaptive table. `RESULTS.md` lists the remaining programs
+and the exact commands whose output is stored under `results/`.
 
-Every source file opens with a header that states what the program computes, which objects of the
-variant it uses, and where its output is stored. The computational steps are commented as well, so a
-reader can follow the correspondence between a block of code and the definition it implements without
-reading the whole file.
+Every source file opens with a header that states what the program computes and where its output is
+stored. The computational steps carry comments as well, so a block of code can be matched to the
+definition it implements without reading the whole file.
 
-## The sources
+## The nine programs
 
-```
-code\cn1cn2.cpp              masks of the first two sub-approximations
-code\cn3.cpp                 masks of the third sub-approximation
-code\cor_traverse_xi.cpp     c(N), the classical correlation, summed over xi
-code\cor_con.cpp             per-value adaptive table of a component and its rms
-code\Q1_KL_n2n3_classical.cpp      divergence of the joint law from the product, classical case
-code\Q1_KL_n2n3_conditional.cpp    the same in the conditional case, for every xi
-code\Q2_Verify_proposition1.cpp    the Walsh-Hadamard relation of Proposition 1
-code\Q3_..._two_mode.cpp           empirical against theoretical correlation, both modes
-code\Q4_Recover_initial_state.cpp  the attack end to end, rank of the correct state
-```
+| program | what it computes |
+|---|---|
+| `cn1cn2.cpp` | masks of the first two sub-approximations |
+| `cn3.cpp` | masks of the third sub-approximation |
+| `cor_traverse_xi.cpp` | the classical correlation, summed over xi |
+| `cor_con.cpp` | per-value adaptive table of one component, and its rms |
+| `Q1_KL_n2n3_classical.cpp` | divergence of the joint law from the product, classical case |
+| `Q1_KL_n2n3_conditional.cpp` | the same in the conditional case, for every xi |
+| `Q2_Verify_proposition1.cpp` | the Walsh-Hadamard relation of Proposition 1 |
+| `Q3_Verify_conditional_correlation_two_mode.cpp` | empirical against theoretical correlation, both modes |
+| `Q4_Recover_initial_state.cpp` | the attack end to end, and the rank of the correct state |
 
-The nine files are self-contained single-translation-unit programs with no shared headers, so each
-can be compiled and run on its own.
+Each file is a self-contained program with no shared header, so any one of them can be compiled and run
+on its own.
 
 ## Notes
 
-* The S-box was selected on the mask spectrum before any attack was run, and both correlations come
-  from the same search program, so neither arm is favoured after the fact.
-* A conditional KL divergence of exactly 0 means the joint law of the two sub-noises factorises
-  exactly on this variant; it is not a failed check.
-* All runs are direct mode (no collisions between parity-check equations).
-* A prebuilt binary is not shipped; `code\build.bat` reproduces it. The programs are deterministic in
-  their aggregate result but not bit for bit across builds: `Q3` runs under OpenMP, so its pass
-  counts move by a few runs when rebuilt. The logs stored here come from the build used for the
-  paper.
+* The S-box was chosen on the mask spectrum before any attack was run. Both correlations then come from
+  the same search program, so neither side is favoured after the fact.
+* A conditional divergence of exactly 0 means that the joint law of the two sub-noises factorises
+  exactly on this variant. It is an exact result, not a failed check.
+* All runs use the direct mode, so no two parity-check equations share an equation.
+* No binary is shipped. Rebuilding reproduces the aggregate result but not the counts bit for bit,
+  because `Q3` runs under OpenMP and its pass counts move by a few runs. The output stored here comes
+  from the build that produced the numbers above.
